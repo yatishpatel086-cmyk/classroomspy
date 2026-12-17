@@ -1,0 +1,426 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated teacher or school administrator profile for Bhikhapura Primary School.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["teacher", "admin"]
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["gu", "hi", "en"]
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "classroomName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "preferredLanguage",
+        "schoolName",
+        "classroomName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassroomSettings": {
+      "title": "ClassroomSettings",
+      "description": "Teacher-controlled privacy, authorization, alert sensitivity, and voice assistant configuration.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolAuthorized": {
+          "type": "boolean"
+        },
+        "parentConsentConfirmed": {
+          "type": "boolean"
+        },
+        "authorizationSignedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "classroomLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "voiceAnnouncementsEnabled": {
+          "type": "boolean"
+        },
+        "requireTeacherApprovalForVoice": {
+          "type": "boolean"
+        },
+        "cloudVerificationEnabled": {
+          "type": "boolean"
+        },
+        "alertSensitivity": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "alertNoisy": {
+          "type": "boolean"
+        },
+        "alertMovingAround": {
+          "type": "boolean"
+        },
+        "alertNeedsAttention": {
+          "type": "boolean"
+        },
+        "alertHandRaised": {
+          "type": "boolean"
+        },
+        "alertSafetyConcern": {
+          "type": "boolean"
+        },
+        "autoSnapshotOnMotion": {
+          "type": "boolean"
+        },
+        "autoDownloadSnapshot": {
+          "type": "boolean"
+        },
+        "autoVoiceOnMotionEnabled": {
+          "type": "boolean"
+        },
+        "notifyPhoneNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "notifyChannel": {
+          "type": "string",
+          "enum": ["whatsapp", "sms", "both"]
+        },
+        "autoSendPhoneAlert": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "teacherId",
+        "schoolAuthorized",
+        "parentConsentConfirmed",
+        "authorizationSignedBy",
+        "classroomLabel",
+        "voiceAnnouncementsEnabled",
+        "requireTeacherApprovalForVoice",
+        "cloudVerificationEnabled",
+        "alertSensitivity",
+        "alertNoisy",
+        "alertMovingAround",
+        "alertNeedsAttention",
+        "alertHandRaised",
+        "alertSafetyConcern",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuthorizedCamera": {
+      "title": "AuthorizedCamera",
+      "description": "Authorized classroom webcam entry registered under a teacher's settings.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "zoneName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorized": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "teacherId",
+        "deviceId",
+        "label",
+        "zoneName",
+        "authorized",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassroomAlert": {
+      "title": "ClassroomAlert",
+      "description": "Observable classroom activity suggestion or alert awaiting or verified by teacher.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classroomLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "cameraLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "alertType": {
+          "type": "string",
+          "enum": [
+            "noisy",
+            "movingAround",
+            "needsAttention",
+            "handRaised",
+            "safetyConcern",
+            "groupActivity"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "attention", "urgent"]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "approximateParticipants": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["pending_verification", "verified", "dismissed"]
+        },
+        "teacherNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "teacherId",
+        "classroomLabel",
+        "cameraLabel",
+        "alertType",
+        "severity",
+        "confidence",
+        "approximateParticipants",
+        "summary",
+        "verificationStatus",
+        "teacherNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailySummary": {
+      "title": "DailySummary",
+      "description": "Aggregated non-biometric daily classroom activity summary for a teacher.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "classroomLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "totalObservations": { "type": "integer" },
+        "seatedParticipatingCount": { "type": "integer" },
+        "handRaisedEvents": { "type": "integer" },
+        "standingMovingEvents": { "type": "integer" },
+        "groupActivityEvents": { "type": "integer" },
+        "attentionCheckEvents": { "type": "integer" },
+        "safetyCheckEvents": { "type": "integer" },
+        "verifiedAlertsCount": { "type": "integer" },
+        "dismissedAlertsCount": { "type": "integer" },
+        "announcementsDelivered": { "type": "integer" },
+        "peakApproximateParticipants": { "type": "integer" },
+        "monitoringMinutes": { "type": "integer" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "teacherId",
+        "dateKey",
+        "classroomLabel",
+        "totalObservations",
+        "seatedParticipatingCount",
+        "handRaisedEvents",
+        "standingMovingEvents",
+        "groupActivityEvents",
+        "attentionCheckEvents",
+        "safetyCheckEvents",
+        "verifiedAlertsCount",
+        "dismissedAlertsCount",
+        "announcementsDelivered",
+        "peakApproximateParticipants",
+        "monitoringMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AnnouncementLog": {
+      "title": "AnnouncementLog",
+      "description": "Record of teacher-approved classroom voice announcements without any student audio recording.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classroomLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "language": {
+          "type": "string",
+          "enum": ["gu", "hi", "en"]
+        },
+        "messageText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "deliveryMethod": {
+          "type": "string",
+          "enum": ["gemini_tts", "browser_speech"]
+        },
+        "approvedByTeacher": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "teacherId",
+        "classroomLabel",
+        "language",
+        "messageText",
+        "deliveryMethod",
+        "approvedByTeacher",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Teacher and school admin profile settings, strictly accessible to owner or admin."
+    },
+    "/classroomSettings/{teacherId}": {
+      "schema": { "$ref": "#/entities/ClassroomSettings" },
+      "description": "Teacher-scoped classroom authorization, privacy consent, alert sensitivity, and voice settings."
+    },
+    "/classroomSettings/{teacherId}/cameras/{cameraId}": {
+      "schema": { "$ref": "#/entities/AuthorizedCamera" },
+      "description": "Authorized physical webcams configured by the teacher."
+    },
+    "/classroomAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/ClassroomAlert" },
+      "description": "Observable activity alerts requiring teacher verification or dismissal."
+    },
+    "/dailySummaries/{summaryId}": {
+      "schema": { "$ref": "#/entities/DailySummary" },
+      "description": "Daily non-biometric classroom activity summaries."
+    },
+    "/announcementLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AnnouncementLog" },
+      "description": "Log of teacher-approved voice announcements."
+    }
+  }
+}

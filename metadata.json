@@ -1,0 +1,6 @@
+{
+  "name": "Bhikhapura Smart Classroom AI",
+  "description": "Privacy-first live smart classroom AI monitoring assistant for Bhikhapura Primary School.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
